@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Exam Study Reference &amp; Quick Calculator | EPA 608, NEC Electrical, Plumbing DFU</title>
+<meta name="description" content="Free study tools for US trade exam candidates: EPA 608 refrigerant recovery and evacuation level lookup, Ohm's law and voltage drop calculator, and plumbing drainage fixture unit and pipe sizing reference.">
+<link rel="canonical" href="https://thakurparnay-art.github.io/trade-exam-study-tools/">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2433;--muted:#5b6577;--brand:#0f5fa8;--brand2:#e8f1fb;--line:#d9e0ea;--ok:#176b3a;--warn:#8a4b00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0f5fa8,#0a3d6e);color:#fff;padding:28px 16px}
+header .wrap,main,footer .wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;max-width:1040px;margin:-18px auto 18px;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:.95rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+nav.tabs button[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{padding:0 16px 32px}
+section.tool{display:none}
+section.tool.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin-top:0;font-size:1.35rem}
+h3{font-size:1.08rem;margin:14px 0 8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+label{display:block;font-weight:600;font-size:.92rem;margin:8px 0 4px}
+select,input[type=number],input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff}
+button.calc{margin-top:12px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.result{background:var(--brand2);border-left:4px solid var(--brand);padding:12px 14px;border-radius:8px;margin-top:12px}
+.result strong{font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#eef3f9}
+.tablewrap{overflow-x:auto}
+.muted{color:var(--muted);font-size:.9rem}
+.links{background:#fffdf5;border:1px solid #efe3b8}
+a{color:var(--brand)}
+footer{background:#0a3d6e;color:#dbe7f5;padding:18px 16px;font-size:.9rem}
+footer a{color:#fff}
+.qty{width:80px!important}
+.err{color:#a32020}
+@media print{nav.tabs,button.calc{display:none}section.tool{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Trade Exam Study Reference &amp; Quick Calculator</h1>
+    <p>Free, fast study tools for HVAC/R, electrical and plumbing candidates in the US and Canada. Runs entirely in your browser &mdash; nothing you type is sent anywhere.</p>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Tools">
+  <button role="tab" aria-selected="true" aria-controls="epa" id="tab-epa">EPA 608 Recovery Lookup</button>
+  <button role="tab" aria-selected="false" aria-controls="elec" id="tab-elec">Electrical: Ohm's Law &amp; Voltage Drop</button>
+  <button role="tab" aria-selected="false" aria-controls="plumb" id="tab-plumb">Plumbing: Fixture Units &amp; Pipe Sizing</button>
+</nav>
+
+<main>
+<!-- ================= EPA 608 ================= -->
+<section class="tool active" id="epa" role="tabpanel" aria-labelledby="tab-epa">
+  <div class="card">
+    <h2>EPA 608 Refrigerant Recovery &amp; Evacuation Requirements Lookup</h2>
+    <p>Choose the appliance type and the age of the recovery equipment. The lookup shows the required evacuation level from <strong>40 CFR 82.156, Table 1</strong> (stationary appliances), plus the small-appliance rules that apply to Type I.</p>
+    <div class="grid">
+      <div>
+        <label for="epa-type">Appliance type</label>
+        <select id="epa-type">
+          <option value="vh">Very high-pressure appliance</option>
+          <option value="h_small">High-pressure appliance, full charge under 200 lb</option>
+          <option value="h_large">High-pressure appliance, full charge 200 lb or more</option>
+          <option value="m_small" selected>Medium-pressure appliance, full charge under 200 lb</option>
+          <option value="m_large">Medium-pressure appliance, full charge 200 lb or more</option>
+          <option value="low">Low-pressure appliance</option>
+          <option value="small">Small appliance (Type I), 5 lb or less</option>
+        </select>
+      </div>
+      <div>
+        <label for="epa-equip">Recovery / recycling equipment</label>
+        <select id="epa-equip">
+          <option value="new" selected>Manufactured or imported on or after Nov 15, 1993</option>
+          <option value="old">Manufactured or imported before Nov 15, 1993</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc" id="epa-go" type="button">Show required level</button>
+    <div class="result" id="epa-out" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h3>Required levels of evacuation &mdash; 40 CFR 82.156 Table 1</h3>
+    <p class="muted">Applies to appliances except small appliances, MVACs and MVAC-like appliances. Vacuum levels are inches of Hg vacuum relative to standard atmospheric pressure (29.9 in Hg), unless stated otherwise.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Type of appliance</th><th>Equipment made/imported before Nov 15, 1993</th><th>Equipment made/imported on or after Nov 15, 1993</th></tr></thead>
+      <tbody>
+        <tr><td>Very high-pressure appliance</td><td>0</td><td>0</td></tr>
+        <tr><td>High-pressure appliance (or isolated component), full charge under 200 lb</td><td>0</td><td>0</td></tr>
+        <tr><td>High-pressure appliance (or isolated component), full charge 200 lb or more</td><td>4</td><td>10</td></tr>
+        <tr><td>Medium-pressure appliance (or isolated component), full charge under 200 lb</td><td>4</td><td>10</td></tr>
+        <tr><td>Medium-pressure appliance (or isolated component), full charge 200 lb or more</td><td>4</td><td>15</td></tr>
+        <tr><td>Low-pressure appliance</td><td>25 mm Hg absolute</td><td>25 mm Hg absolute</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Small appliances (Type I) &mdash; 40 CFR 82.156(b)</h3>
+    <ul>
+      <li>Recovery equipment made <strong>before Nov 15, 1993</strong>: recover <strong>80%</strong> of the refrigerant.</li>
+      <li>Recovery equipment made <strong>on or after Nov 15, 1993</strong>: recover <strong>90%</strong> if the compressor is working, or <strong>80%</strong> if it is not working.</li>
+      <li>Or, in either case, evacuate the small appliance to <strong>4 inches of mercury vacuum</strong>.</li>
+    </ul>
+
+    <h3>Pressure categories (40 CFR 82.152) &mdash; liquid-phase saturation pressure at 104 &deg;F</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Category</th><th>Definition</th><th>Examples listed in the rule</th></tr></thead>
+      <tbody>
+        <tr><td>Low-pressure</td><td>Below 45 psia</td><td>R-11, R-123, R-113, R-245fa</td></tr>
+        <tr><td>Medium-pressure</td><td>45 to 170 psia</td><td>R-114, R-124, R-12, R-134a, R-500</td></tr>
+        <tr><td>High-pressure</td><td>170 to 355 psia</td><td>R-22, R-407A, R-407C, R-410A, R-502</td></tr>
+        <tr><td>Very high-pressure</td><td>Critical temperature below 104 &deg;F, or above 355 psia</td><td>R-13, R-23, R-503, R-508A, R-508B</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Certification types: Type I = small appliances; Type II = high- or very high-pressure appliances (except small appliances and MVACs); Type III = low-pressure appliances; Universal = all types.</p>
+  </div>
+
+  <div class="card links">
+    <h3>Study resources</h3>
+    <ul>
+      <li>Official: <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.156" rel="noopener">40 CFR 82.156 &ndash; Required practices (eCFR)</a></li>
+      <li>Official: <a href="https://www.epa.gov/section608/stationary-refrigeration-service-practice-requirements" rel="noopener">EPA &ndash; Stationary refrigeration service practice requirements</a></li>
+      <li>Official: <a href="https://www.epa.gov/section608/section-608-technician-certification-requirements" rel="noopener">EPA &ndash; Section 608 technician certification requirements</a></li>
+      <li>Study guide: <a href="https://globalexampdfs.com/prep/epa-608-technician-certification-core-type-i-ii-iii-universal/">EPA 608 Technician Certification prep &ndash; Core, Type I, II, III &amp; Universal</a> (Global Exam PDFs)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ELECTRICAL ================= -->
+<section class="tool" id="elec" role="tabpanel" aria-labelledby="tab-elec">
+  <div class="card">
+    <h2>Ohm's Law &amp; Power Solver</h2>
+    <p>Enter any <strong>two</strong> known values and leave the other two blank.</p>
+    <div class="grid">
+      <div><label for="ohm-v">Voltage V (volts)</label><input type="number" id="ohm-v" step="any" inputmode="decimal"></div>
+      <div><label for="ohm-i">Current I (amps)</label><input type="number" id="ohm-i" step="any" inputmode="decimal"></div>
+      <div><label for="ohm-r">Resistance R (ohms)</label><input type="number" id="ohm-r" step="any" inputmode="decimal"></div>
+      <div><label for="ohm-p">Power P (watts)</label><input type="number" id="ohm-p" step="any" inputmode="decimal"></div>
+    </div>
+    <button class="calc" id="ohm-go" type="button">Solve</button>
+    <button class="calc" id="ohm-clear" type="button" style="background:#6b7686">Clear</button>
+    <div class="result" id="ohm-out" aria-live="polite"></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Find</th><th>Formulas</th></tr></thead>
+      <tbody>
+        <tr><td>Voltage (V)</td><td>V = I &times; R &nbsp;|&nbsp; V = P &divide; I &nbsp;|&nbsp; V = &radic;(P &times; R)</td></tr>
+        <tr><td>Current (I)</td><td>I = V &divide; R &nbsp;|&nbsp; I = P &divide; V &nbsp;|&nbsp; I = &radic;(P &divide; R)</td></tr>
+        <tr><td>Resistance (R)</td><td>R = V &divide; I &nbsp;|&nbsp; R = V&sup2; &divide; P &nbsp;|&nbsp; R = P &divide; I&sup2;</td></tr>
+        <tr><td>Power (P)</td><td>P = V &times; I &nbsp;|&nbsp; P = I&sup2; &times; R &nbsp;|&nbsp; P = V&sup2; &divide; R</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Voltage Drop Calculator (approximate method)</h2>
+    <p>Uses the common approximate formula with conductor resistivity constant <em>K</em> and conductor area in circular mils.</p>
+    <ul class="muted">
+      <li>Single-phase (2-wire): VD = (2 &times; K &times; I &times; D) &divide; CM</li>
+      <li>Three-phase: VD = (1.732 &times; K &times; I &times; D) &divide; CM</li>
+      <li>K &asymp; 12.9 for copper, &asymp; 21.2 for aluminum (ohm&middot;circular mil per foot, approximate)</li>
+      <li>D = one-way circuit length in feet; CM = conductor area in circular mils.</li>
+    </ul>
+    <div class="grid">
+      <div><label for="vd-phase">System</label><select id="vd-phase"><option value="1">Single-phase (2-wire)</option><option value="3">Three-phase</option></select></div>
+      <div><label for="vd-mat">Conductor material</label><select id="vd-mat"><option value="12.9">Copper (K = 12.9)</option><option value="21.2">Aluminum (K = 21.2)</option></select></div>
+      <div><label for="vd-size">Conductor size</label>
+        <select id="vd-size">
+          <option value="4110">14 AWG</option>
+          <option value="6530" selected>12 AWG</option>
+          <option value="10380">10 AWG</option>
+          <option value="16510">8 AWG</option>
+          <option value="26240">6 AWG</option>
+          <option value="41740">4 AWG</option>
+          <option value="52620">3 AWG</option>
+          <option value="66360">2 AWG</option>
+          <option value="83690">1 AWG</option>
+          <option value="105600">1/0 AWG</option>
+          <option value="133100">2/0 AWG</option>
+          <option value="167800">3/0 AWG</option>
+          <option value="211600">4/0 AWG</option>
+        </select></div>
+      <div><label for="vd-i">Load current I (amps)</label><input type="number" id="vd-i" step="any" value="16" inputmode="decimal"></div>
+      <div><label for="vd-d">One-way length D (feet)</label><input type="number" id="vd-d" step="any" value="100" inputmode="decimal"></div>
+      <div><label for="vd-v">Source voltage (volts)</label><input type="number" id="vd-v" step="any" value="120" inputmode="decimal"></div>
+    </div>
+    <button class="calc" id="vd-go" type="button">Calculate voltage drop</button>
+    <div class="result" id="vd-out" aria-live="polite"></div>
+    <p class="muted">This is a simplified DC-resistance approximation used for study and quick checks. Real AC circuits are also affected by power factor, conductor temperature and conduit type; design calculations should use the tables and methods in the code edition adopted locally (for example NEC Chapter 9, Table 8 and Table 9). The NEC informational notes suggest keeping branch-circuit voltage drop to about 3% and total feeder plus branch-circuit drop to about 5% for reasonable efficiency &mdash; these notes are recommendations, not requirements.</p>
+  </div>
+
+  <div class="card links">
+    <h3>Study resources</h3>
+    <ul>
+      <li>Code publisher: <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" rel="noopener">NFPA 70, National Electrical Code</a></li>
+      <li>Study guide: <a href="https://globalexampdfs.com/prep/journeyman-electrician-exam/">Journeyman Electrician exam prep</a> (Global Exam PDFs)</li>
+      <li>Canadian Red Seal: <a href="https://red-seal.ca/eng/trades/const-elect.shtml" rel="noopener">Red Seal &ndash; Construction Electrician</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PLUMBING ================= -->
+<section class="tool" id="plumb" role="tabpanel" aria-labelledby="tab-plumb">
+  <div class="card">
+    <h2>Drainage Fixture Unit (DFU) Load Calculator</h2>
+    <p>Enter how many of each fixture are on the drain you are sizing. The calculator adds up the DFU load using IPC-based Table 709.1 values, then suggests the smallest pipe size that can carry that load for each type of drain.</p>
+    <div class="tablewrap"><table id="dfu-table">
+      <thead><tr><th>Fixture</th><th>DFU each</th><th>Min. trap (in)</th><th>Quantity</th><th>DFU subtotal</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><th colspan="4">Total drainage fixture units</th><th id="dfu-total">0</th></tr></tfoot>
+    </table></div>
+    <button class="calc" id="dfu-reset" type="button" style="background:#6b7686">Reset quantities</button>
+    <div class="result" id="dfu-out" aria-live="polite"></div>
+    <p class="muted">Values follow the IPC-based Table 709.1 and Table 710.1 as published for the Maryland Plumbing Code. Local adoptions, amendments and the Uniform Plumbing Code (UPC) can use different values &mdash; always use the code book and edition your exam or jurisdiction specifies.</p>
+  </div>
+
+  <div class="card">
+    <h3>Horizontal fixture branches and stacks &mdash; max DFU (IPC-based Table 710.1(2))</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Pipe diameter (in)</th><th>Horizontal branch</th><th>Stack: one branch interval</th><th>Stack: 3 branch intervals or less</th><th>Stack: more than 3 branch intervals</th></tr></thead>
+      <tbody id="br-body"></tbody>
+    </table></div>
+    <h3>Building drains and sewers &mdash; max DFU by slope (IPC-based Table 710.1(1))</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Pipe diameter (in)</th><th>1/16 in/ft</th><th>1/8 in/ft</th><th>1/4 in/ft</th><th>1/2 in/ft</th></tr></thead>
+      <tbody id="bd-body"></tbody>
+    </table></div>
+    <p class="muted">Notes: the minimum size of any building drain serving a water closet is 3 inches. Branches of the building drain are sized from Table 710.1(1), not 710.1(2).</p>
+  </div>
+
+  <div class="card links">
+    <h3>Study resources</h3>
+    <ul>
+      <li>Code reference: <a href="https://up.codes/s/values-for-fixtures" rel="noopener">IPC-based Table 709.1 &ndash; Drainage fixture unit values for fixtures</a></li>
+      <li>Code reference: <a href="https://up.codes/s/maximum-fixture-unit-load" rel="noopener">IPC-based Table 710.1 &ndash; Maximum fixture unit load</a></li>
+      <li>Study guide: <a href="https://globalexampdfs.com/prep/journeyman-plumber-exam/">Journeyman Plumber exam prep</a> (Global Exam PDFs)</li>
+      <li>Canadian Red Seal: <a href="https://red-seal.ca/eng/trades/plumber.shtml" rel="noopener">Red Seal &ndash; Plumber</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="card links" aria-label="More study guides">
+  <h3>More trade &amp; licensing exam guides</h3>
+  <ul>
+    <li><a href="https://globalexampdfs.com/guides/cslb-law-and-business-exam-prep/">CSLB Law and Business exam prep</a> (California contractor licence)</li>
+    <li><a href="https://globalexampdfs.com/guides/how-to-prepare-for-red-seal-exam/">How to prepare for the Red Seal exam</a> (Canada)</li>
+    <li>Study planner templates: <a href="https://github.com/thakurparnay-art/trade-licensing-exam-study-planner">trade-licensing-exam-study-planner</a> &middot; <a href="https://thakurparnay-art.github.io/trade-licensing-exam-study-planner/">interactive planner</a></li>
+  </ul>
+  <p class="muted">Study aid only. This site is independent and not affiliated with or endorsed by the EPA, NFPA, ICC, IAPMO, CSLB or the Red Seal Program. Always confirm requirements with the official authority and the code edition used for your exam.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  Open study tool for trade exam candidates. Source and licence on <a href="https://github.com/thakurparnay-art/trade-exam-study-tools">GitHub</a>.
+</div></footer>
+
+<script>
+(function(){
+  // Tabs
+  var tabs = document.querySelectorAll('nav.tabs button');
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+      document.querySelectorAll('section.tool').forEach(function(s){s.classList.remove('active');});
+      b.setAttribute('aria-selected','true');
+      document.getElementById(b.getAttribute('aria-controls')).classList.add('active');
+    });
+  });
+
+  // EPA 608
+  var EPA = {
+    vh:      {name:'Very high-pressure appliance', old:'0 in Hg vacuum', neu:'0 in Hg vacuum'},
+    h_small: {name:'High-pressure appliance, full charge under 200 lb', old:'0 in Hg vacuum', neu:'0 in Hg vacuum'},
+    h_large: {name:'High-pressure appliance, full charge 200 lb or more', old:'4 in Hg vacuum', neu:'10 in Hg vacuum'},
+    m_small: {name:'Medium-pressure appliance, full charge under 200 lb', old:'4 in Hg vacuum', neu:'10 in Hg vacuum'},
+    m_large: {name:'Medium-pressure appliance, full charge 200 lb or more', old:'4 in Hg vacuum', neu:'15 in Hg vacuum'},
+    low:     {name:'Low-pressure appliance', old:'25 mm Hg absolute', neu:'25 mm Hg absolute'}
+  };
+  function epaLookup(){
+    var t = document.getElementById('epa-type').value;
+    var e = document.getElementById('epa-equip').value;
+    var out = document.getElementById('epa-out');
+    if (t === 'small') {
+      var txt = e === 'old'
+        ? 'Recover <strong>80%</strong> of the refrigerant, or evacuate to <strong>4 in Hg vacuum</strong>.'
+        : 'Recover <strong>90%</strong> of the refrigerant if the compressor works, <strong>80%</strong> if it does not, or evacuate to <strong>4 in Hg vacuum</strong>.';
+      out.innerHTML = '<strong>Small appliance (Type I):</strong> ' + txt + '<br><span class="muted">40 CFR 82.156(b). Use a recovery machine certified under 40 CFR 82.158.</span>';
+      return;
+    }
+    var row = EPA[t];
+    var lvl = e === 'old' ? row.old : row.neu;
+    var age = e === 'old' ? 'before Nov 15, 1993' : 'on or after Nov 15, 1993';
+    out.innerHTML = '<strong>' + row.name + '</strong><br>Required evacuation level with recovery equipment manufactured or imported ' + age + ': <strong>' + lvl + '</strong>.<br><span class="muted">40 CFR 82.156 Table 1. The technician must verify the level has been reached before the appliance is opened. Exceptions (non-major repairs, leaking components, oil changes) are in 82.156(a)(1)&ndash;(2).</span>';
+  }
+  document.getElementById('epa-go').addEventListener('click', epaLookup);
+  document.getElementById('epa-type').addEventListener('change', epaLookup);
+  document.getElementById('epa-equip').addEventListener('change', epaLookup);
+  epaLookup();
+
+  // Ohm's law
+  function num(id){ var v = document.getElementById(id).value.trim(); return v === '' ? null : Number(v); }
+  function fmt(x){ if (!isFinite(x)) return 'undefined'; var a = Math.abs(x); return (a !== 0 && (a < 0.001 || a >= 1e7)) ? x.toExponential(4) : String(Math.round(x*10000)/10000); }
+  document.getElementById('ohm-go').addEventListener('click', function(){
+    var V = num('ohm-v'), I = num('ohm-i'), R = num('ohm-r'), P = num('ohm-p');
+    var known = [V,I,R,P].filter(function(x){return x !== null;});
+    var out = document.getElementById('ohm-out');
+    if (known.length !== 2) { out.innerHTML = '<span class="err">Please enter exactly two values.</span>'; return; }
+    if (known.some(function(x){return !isFinite(x) || x <= 0;})) { out.innerHTML = '<span class="err">Values must be positive numbers.</span>'; return; }
+    var steps = [];
+    if (V !== null && I !== null) { R = V/I; P = V*I; steps.push('R = V &divide; I', 'P = V &times; I'); }
+    else if (V !== null && R !== null) { I = V/R; P = V*V/R; steps.push('I = V &divide; R', 'P = V&sup2; &divide; R'); }
+    else if (V !== null && P !== null) { I = P/V; R = V*V/P; steps.push('I = P &divide; V', 'R = V&sup2; &divide; P'); }
+    else if (I !== null && R !== null) { V = I*R; P = I*I*R; steps.push('V = I &times; R', 'P = I&sup2; &times; R'); }
+    else if (I !== null && P !== null) { V = P/I; R = P/(I*I); steps.push('V = P &divide; I', 'R = P &divide; I&sup2;'); }
+    else if (R !== null && P !== null) { V = Math.sqrt(P*R); I = Math.sqrt(P/R); steps.push('V = &radic;(P &times; R)', 'I = &radic;(P &divide; R)'); }
+    out.innerHTML = '<strong>V = ' + fmt(V) + ' V &nbsp; I = ' + fmt(I) + ' A &nbsp; R = ' + fmt(R) + ' &Omega; &nbsp; P = ' + fmt(P) + ' W</strong><br><span class="muted">Used: ' + steps.join(' and ') + '</span>';
+  });
+  document.getElementById('ohm-clear').addEventListener('click', function(){
+    ['ohm-v','ohm-i','ohm-r','ohm-p'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('ohm-out').innerHTML = '';
+  });
+
+  // Voltage drop
+  function vd(){
+    var ph = document.getElementById('vd-phase').value;
+    var K = Number(document.getElementById('vd-mat').value);
+    var CM = Number(document.getElementById('vd-size').value);
+    var I = num('vd-i'), D = num('vd-d'), Vs = num('vd-v');
+    var out = document.getElementById('vd-out');
+    if (!(I > 0 && D > 0 && Vs > 0)) { out.innerHTML = '<span class="err">Enter positive values for current, length and voltage.</span>'; return; }
+    var mult = ph === '3' ? 1.732 : 2;
+    var drop = mult * K * I * D / CM;
+    var pct = drop / Vs * 100;
+    var vend = Vs - drop;
+    var note = pct <= 3 ? 'Within the 3% branch-circuit guideline in the NEC informational note.' : (pct <= 5 ? 'Above 3% but within the 5% feeder-plus-branch guideline in the NEC informational note.' : 'Above 5% &mdash; a larger conductor or shorter run would usually be considered.');
+    out.innerHTML = '<strong>Voltage drop &asymp; ' + fmt(drop) + ' V (' + fmt(pct) + '%)</strong><br>Approximate voltage at the load: ' + fmt(vend) + ' V<br><span class="muted">VD = (' + mult + ' &times; ' + K + ' &times; ' + fmt(I) + ' &times; ' + fmt(D) + ') &divide; ' + CM.toLocaleString('en-US') + '. ' + note + '</span>';
+  }
+  document.getElementById('vd-go').addEventListener('click', vd);
+  vd();
+
+  // Plumbing
+  var FIX = [
+    ['Bathroom group, private (1.6 gpf water closet)', 5, '—'],
+    ['Bathroom group, private (water closet over 1.6 gpf)', 6, '—'],
+    ['Water closet, private (1.6 gpf)', 3, '—'],
+    ['Water closet, private (over 1.6 gpf)', 4, '—'],
+    ['Water closet, public (1.6 gpf)', 4, '—'],
+    ['Water closet, public (over 1.6 gpf)', 6, '—'],
+    ['Water closet, flushometer tank', 4, '—'],
+    ['Urinal', 4, '—'],
+    ['Urinal, 1 gpf or less', 2, '—'],
+    ['Lavatory', 1, '1 1/4'],
+    ['Bathtub (with or without shower)', 2, '1 1/2'],
+    ['Shower, 5.7 gpm or less', 2, '1 1/2'],
+    ['Shower, over 5.7 to 12.3 gpm', 3, '2'],
+    ['Bidet', 1, '1 1/4'],
+    ['Kitchen sink, domestic', 2, '1 1/2'],
+    ['Dishwashing machine, domestic', 2, '1 1/2'],
+    ['Clothes washer, residential', 2, '2'],
+    ['Clothes washer, commercial', 3, '2'],
+    ['Laundry tray', 2, '1 1/2'],
+    ['Service sink', 2, '1 1/2'],
+    ['Sink', 2, '1 1/2'],
+    ['Floor drain', 2, '2']
+  ];
+  var BR = [ // size, horiz branch, stack per interval, stack <=3, stack >3
+    ['1 1/2',3,2,4,8],['2',6,6,10,24],['2 1/2',12,9,20,42],['3',20,20,48,72],
+    ['4',160,90,240,500],['5',360,200,540,1100],['6',620,350,960,1900],
+    ['8',1400,600,2200,3600],['10',2500,1000,3800,5600],['12',3900,1500,6000,8400]
+  ];
+  var BD = [ // size, 1/16, 1/8, 1/4, 1/2
+    ['1 1/4',null,null,1,1],['1 1/2',null,null,3,3],['2',null,null,21,26],
+    ['2 1/2',null,null,24,31],['3',null,36,42,50],['4',null,180,216,250],
+    ['5',null,390,480,575],['6',null,700,840,1000],['8',1400,1600,1920,2300],
+    ['10',2500,2900,3500,4200],['12',3900,4600,5600,6700]
+  ];
+  var tb = document.querySelector('#dfu-table tbody');
+  FIX.forEach(function(f, i){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + f[0] + '</td><td>' + f[1] + '</td><td>' + f[2] + '</td><td><input class="qty" type="number" min="0" step="1" value="0" id="fx-' + i + '" aria-label="Quantity: ' + f[0] + '"></td><td id="fs-' + i + '">0</td>';
+    tb.appendChild(tr);
+  });
+  function cell(v){ return v === null ? '—' : v.toLocaleString('en-US'); }
+  var brb = document.getElementById('br-body');
+  BR.forEach(function(r){ brb.innerHTML += '<tr><td>' + r[0] + '</td><td>' + cell(r[1]) + '</td><td>' + cell(r[2]) + '</td><td>' + cell(r[3]) + '</td><td>' + cell(r[4]) + '</td></tr>'; });
+  var bdb = document.getElementById('bd-body');
+  BD.forEach(function(r){ bdb.innerHTML += '<tr><td>' + r[0] + '</td><td>' + cell(r[1]) + '</td><td>' + cell(r[2]) + '</td><td>' + cell(r[3]) + '</td><td>' + cell(r[4]) + '</td></tr>'; });
+
+  var SMALL = ['1 1/4','1 1/2','2','2 1/2'];
+  function smallest(rows, col, total, minIdx3){
+    for (var i = 0; i < rows.length; i++) {
+      var cap = rows[i][col];
+      if (cap !== null && cap >= total) {
+        if (minIdx3 && rows[i][0] !== '3' && ['1 1/4','1 1/2','2','2 1/2'].indexOf(rows[i][0]) >= 0) continue;
+        return rows[i][0];
+      }
+    }
+    return null;
+  }
+  function dfuCalc(){
+    var total = 0, hasWC = false;
+    FIX.forEach(function(f, i){
+      var q = Math.max(0, Math.floor(Number(document.getElementById('fx-' + i).value) || 0));
+      var sub = q * f[1];
+      document.getElementById('fs-' + i).textContent = sub;
+      total += sub;
+      if (q > 0 && /Water closet|Bathroom group/.test(f[0])) hasWC = true;
+    });
+    document.getElementById('dfu-total').textContent = total;
+    var out = document.getElementById('dfu-out');
+    if (total === 0) { out.innerHTML = '<span class="muted">Enter fixture quantities to see the total DFU load and suggested pipe sizes.</span>'; return; }
+    var hb = smallest(BR, 1, total);
+    var st = smallest(BR, 3, total);
+    // A drain serving a water closet is not sized smaller than 3 inches.
+    if (hasWC) { if (hb && SMALL.indexOf(hb) >= 0) hb = '3'; if (st && SMALL.indexOf(st) >= 0) st = '3'; }
+    var bd = smallest(BD, 3, total, hasWC);
+    if (hasWC && bd && ['1 1/4','1 1/2','2','2 1/2'].indexOf(bd) >= 0) bd = '3';
+    out.innerHTML = '<strong>Total load: ' + total + ' DFU</strong>' + (hasWC ? ' (includes water closet)' : '') + '<br>' +
+      'Horizontal fixture branch: <strong>' + (hb ? hb + ' in' : 'larger than 12 in') + '</strong><br>' +
+      'Stack of 3 branch intervals or less: <strong>' + (st ? st + ' in' : 'larger than 12 in') + '</strong><br>' +
+      'Building drain / sewer at 1/4 in per foot slope: <strong>' + (bd ? bd + ' in' : 'larger than 12 in') + '</strong>' +
+      (hasWC ? ' <span class="muted">(drains serving a water closet are shown at 3 in minimum)</span>' : '') +
+      '<br><span class="muted">Also check minimum trap sizes, vent sizing and local amendments in the code book used for your exam.</span>';
+  }
+  tb.addEventListener('input', dfuCalc);
+  document.getElementById('dfu-reset').addEventListener('click', function(){
+    FIX.forEach(function(f, i){ document.getElementById('fx-' + i).value = 0; });
+    dfuCalc();
+  });
+  dfuCalc();
+})();
+</script>
+</body>
+</html>
